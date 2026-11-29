@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+  <key>LSUIElement</key><true/>
+  <key>LSMinimumSystemVersion</key><string>12.0</string>
+  <key>NSAppleEventsUsageDescription</key><string>HELIOS changes system settings such as volume, dark mode and the Dock, and moves windows when you snap them.</string>
+  <key>NSMicrophoneUsageDescription</key><string>HELIOS records voice memos and adds your voice to screen recordings.</string>
+  <key>NSCameraUsageDescription</key><string>HELIOS uses the camera for Face Unlock. Your face is checked on this Mac and never uploaded.</string>
+</dict></plist>

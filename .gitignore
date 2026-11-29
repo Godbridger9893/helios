@@ -1,0 +1,23 @@
+# Compiled installers and release artifacts (hosted on GitHub Releases)
+release/
+apps/
+video/
+_to_delete/
+.upload/
+
+# Local publish logs and macOS launcher
+publish-log.txt
+Publish HELIOS.command
+publish.sh
+
+# Environment & Vercel local config
+.env*
+.vercel/
+.vercel-previous-*
+
+# Dependencies & build output
+node_modules/
+dist/
+
+# OS files
+.DS_Store

@@ -1,0 +1,20 @@
+{
+  "name": "helios",
+  "productName": "HELIOS",
+  "version": "2.4.0",
+  "description": "Every control on your Mac, on one sheet of glass.",
+  "main": "main.js",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "preview": "HELIOS_PREVIEW=1 electron .",
+    "dist:mac": "electron-packager . HELIOS --platform=darwin --arch=arm64,x64 --icon=assets/icon.icns --app-bundle-id=app.helios.control --extend-info=assets/Info.extra.plist --out=dist --overwrite --asar --ignore=^/dist",
+    "dist:win": "electron-packager . HELIOS --platform=win32 --arch=x64 --icon=assets/icon.ico --out=dist --overwrite --asar --ignore=^/dist",
+    "dist:linux": "electron-packager . HELIOS --platform=linux --arch=x64 --executable-name=helios --out=dist --overwrite --asar --ignore=^/dist"
+  },
+  "devDependencies": {
+    "@electron/packager": "^18.3.6",
+    "electron": "^33.2.1"
+  },
+  "author": "HELIOS"
+}

@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HELIOS: every control on your computer, on one sheet of glass</title>
+<meta name="description" content="HELIOS puts every control on your computer on one sheet of glass. Sound, display, windows, network, power, files and focus, plus 31 built-in apps and Face Unlock. For Mac, Windows and Linux.">
+<meta name="theme-color" content="#f2f7fa">
+<link rel="icon" href="media/icon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://helios-ui-app.vercel.app/">
+<meta property="og:title" content="HELIOS: every control on your computer, on one sheet of glass">
+<meta property="og:description" content="One app for Mac, Windows and Linux. Every control three keys away, 31 built-in apps and Face Unlock that runs entirely on your computer.">
+<meta property="og:image" content="https://helios-ui-app.vercel.app/media/helios-ad-poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="css/fonts.css?v=24">
+<link rel="stylesheet" href="css/helios.css?v=24">
+</head>
+<body>
+<canvas id="mirrors" aria-hidden="true"></canvas>
+<div class="orb" aria-hidden="true"></div>
+<div class="lens" aria-hidden="true"></div>
+
+<header class="bar glass">
+  <a class="logo" href="#top">HELIOS</a>
+  <span class="where" id="where">00 / Open</span>
+  <span class="left" id="left"></span>
+  <a class="btn solid" href="#get">Download</a>
+  <i aria-hidden="true"></i>
+</header>
+<nav class="rail" id="rail" aria-label="Chapters"></nav>
+
+<main id="main">
+
+<section id="top" class="hero" data-ch="Open">
+  <div class="orbit" id="orbit" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="eyebrow">One app for your whole computer</p>
+    <h1 class="vf mega" data-base="640" data-wd="104" data-amp="150">HELIOS</h1>
+    <p class="lede react">Every control on your computer, on one sheet of glass. Windows, sound, display, files, media, network, power and focus, each three keys away. Glass you can theme any way you like. For Mac, Windows and Linux.</p>
+    <div class="cta"><a class="btn solid" href="#get" id="dl-hero">Download HELIOS</a><a class="btn" href="#premise">Take the tour <span aria-hidden="true">↓</span></a></div>
+    <div class="deck glass" id="deck" aria-label="Illustration of the HELIOS surface"></div>
+  </div>
+</section>
+
+<section id="film" data-scene="pass">
+  <div class="wrap">
+    <p class="eyebrow">Watch · 60 seconds</p>
+    <div class="film glass">
+      <video id="film-v" src="media/helios-ad.mp4" poster="media/helios-ad-poster.jpg" playsinline muted loop preload="metadata" aria-label="HELIOS film, 30 seconds"></video>
+      <button type="button" class="btn solid film-play" id="film-play">Play with sound</button>
+    </div>
+  </div>
+</section>
+
+<section id="premise" data-scene="pass" data-ch="Premise">
+  <div class="wrap">
+    <p class="eyebrow">01 / Premise</p>
+    <p class="manifesto" id="manifesto">A computer has hundreds of controls, and they live in dozens of places. Volume sits in one corner. Brightness is on a key. Windows are dragged by hand. The network hides three menus deep. Each one is easy. Together they cost you a hundred small searches a day. HELIOS puts every one of them on a single surface and gives each the same three-key reach. It is an app, and it runs on the system you already have. Close it and everything stays where you set it.</p>
+  </div>
+</section>
+
+<div class="band" aria-hidden="true"><div class="band-in"><span>Windows</span><span>Sound</span><span>Displays</span><span>Files</span><span>Devices</span><span>Network</span><span>Power</span><span>Focus</span></div></div>
+
+<section id="surface" class="pin" style="--len:320" data-scene="pin" data-ch="One surface">
+  <div class="stick">
+    <div class="wrap head">
+      <p class="eyebrow" style="justify-content:center">02 / One surface</p>
+      <h2 class="vf">Eight panels become one</h2>
+    </div>
+    <div class="asm" id="asm"></div>
+    <p class="after wrap">Keep scrolling. The surface is assembled, and the bar in the middle reaches all of it.</p>
+  </div>
+</section>
+
+<section id="domains" class="pin" style="--len:520" data-scene="pin" data-ch="Eight domains">
+  <div class="stick">
+    <div class="head">
+      <p class="eyebrow">03 / Eight domains</p>
+      <h2 class="vf">Try each one</h2>
+      <p class="react narrow">These are working miniatures of the tiles in the app. Move the sliders, flip the switches, skip a track. Nothing here touches your real computer.</p>
+    </div>
+    <div class="track" id="track"></div>
+  </div>
+</section>
+
+<section id="command" data-scene="pass" data-ch="Command bar">
+  <div class="wrap two">
+    <div>
+      <p class="eyebrow">04 / Command bar</p>
+      <h2 class="vf">Say it or chord it</h2>
+      <p class="react">The bar is the centre of HELIOS. Open it and you have two ways to reach any control.</p>
+      <p class="react">Type what you want in plain words. The bar narrows every control to the one you mean, usually within four letters.</p>
+      <p class="react">Or play a chord. One key for the domain, one for the control. The chord sits beside every result, so the bar teaches you its own shortcuts while you use it.</p>
+      <p class="react">Every command confirms what it changed, so nothing happens silently.</p>
+    </div>
+    <div class="cmd glass" id="cmd">
+      <label for="bar-input" class="eyebrow">Try the bar</label>
+      <input type="search" id="bar-input" placeholder="dark, snap, mute, wi-fi…" autocomplete="off" spellcheck="false" role="combobox" aria-controls="bar-list" aria-expanded="true">
+      <ul id="bar-list" role="listbox" aria-label="Matching controls"></ul>
+      <p class="note" id="bar-note" aria-live="polite">Use ↑ ↓ and Enter, or click a result.</p>
+    </div>
+  </div>
+</section>
+
+<section id="day" class="pin" style="--len:520" data-scene="pin" data-ch="A day">
+  <div class="stick">
+    <div class="sky" aria-hidden="true"><i></i></div>
+    <div class="dayg">
+      <div>
+        <p class="eyebrow">05 / A day with scenes</p>
+        <div class="clock" id="clock" aria-hidden="true">07:10</div>
+        <div class="meters glass" id="meters"></div>
+      </div>
+      <ul class="caps" id="caps"></ul>
+    </div>
+  </div>
+</section>
+
+<div class="band" aria-hidden="true"><div class="band-in"><span>99.8% air</span><span>Frozen smoke</span><span>Blue in shade</span><span>Amber in light</span></div></div>
+
+<section id="aerogel" data-scene="pass" data-ch="Aerogel">
+  <div class="wrap two">
+    <div>
+      <p class="eyebrow">06 / The material</p>
+      <h2 class="vf">Made of almost nothing</h2>
+      <p class="react">The HELIOS surface is modelled on silica aerogel. It is a real solid, and it is nearly all air. Hold a piece and it looks like smoke that has stopped moving.</p>
+      <p class="react">Aerogel scatters blue light and lets warm light through. Against a dark wall it glows pale blue. Hold it up to a lamp and it turns amber. That is why every panel here is cool on its face and warm along its lower edge.</p>
+      <p class="react">A control surface should weigh as little on your attention. You see your work through it. It holds its shape and stays out of the way.</p>
+    </div>
+    <div>
+      <div class="lab glass">
+        <h3>Change the density</h3>
+        <div class="row"><label for="density">Density</label><input type="range" id="density" min="0" max="40" value="18"><output for="density" id="density-o">18</output></div>
+        <p class="note">This slider changes every glass panel on the page.</p>
+      </div>
+      <div class="facts">
+        <div class="fact glass"><b>99.8%</b><p>The share of a silica aerogel that can be air by volume.</p></div>
+        <div class="fact glass"><b>1931</b><p>The year Samuel Kistler first made it, by drying a gel without letting it collapse.</p></div>
+        <div class="fact glass"><b>Blue</b><p>Its colour in reflected light, for the same reason the sky is blue. In transmitted light it turns sunset amber.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="mirrors-lab" data-scene="pass" data-ch="Mirrors">
+  <div class="wrap two">
+    <div>
+      <p class="eyebrow">07 / The field</p>
+      <h2 class="vf">A floor of small mirrors</h2>
+      <p class="react">Behind every chapter is a grid of white tiles. Each one is a mirror on its other side. Move the pointer and the tiles nearest to it turn over, then settle back when you leave.</p>
+      <p class="react">On a touch screen there is no pointer to follow, so a slow tide crosses the field on its own.</p>
+      <p class="react">The field stands for how HELIOS behaves. Only the part you reach for responds. Everything else stays still and white.</p>
+    </div>
+    <div class="lab glass">
+      <h3>Tune the field</h3>
+      <div class="seg" id="mode" role="group" aria-label="Mirror behaviour">
+        <button type="button" data-v="spot" aria-pressed="true">Spot</button>
+        <button type="button" data-v="wake" aria-pressed="false">Wake</button>
+        <button type="button" data-v="tide" aria-pressed="false">Tide</button>
+      </div>
+      <div class="row"><label for="radius">Reach</label><input type="range" id="radius" min="90" max="520" value="230"><output for="radius" id="radius-o">230</output></div>
+      <p class="note" id="mode-note">Spot: tiles flip under the pointer and close quickly.</p>
+    </div>
+  </div>
+</section>
+
+<section id="type" data-scene="pass" data-ch="Living type">
+  <div class="wrap">
+    <p class="eyebrow">08 / Living type</p>
+    <h2 class="vf">Letters that lean in</h2>
+    <p class="react narrow">Every heading on this site is set in one variable font. Each letter has its own weight and width, and both drift slowly all the time. Bring the pointer close and the nearest letters grow heavier and wider. Paragraphs do a quieter version of the same thing.</p>
+    <div class="vf play" id="play" data-base="400" data-wd="100" data-amp="120">CONTROL</div>
+    <div class="lab glass" style="max-width:560px;margin-inline:auto">
+      <div class="row"><label for="pw">Weight</label><input type="range" id="pw" min="100" max="900" value="400"><output for="pw" id="pw-o">400</output></div>
+      <div class="row"><label for="pd">Width</label><input type="range" id="pd" min="50" max="140" value="100"><output for="pd" id="pd-o">100</output></div>
+    </div>
+  </div>
+</section>
+
+<section id="keys" data-scene="pass" data-ch="Chords">
+  <div class="wrap">
+    <p class="eyebrow">09 / Chords</p>
+    <h2 class="vf">Three keys to anything</h2>
+    <p class="react narrow">Open HELIOS, press a domain key, press a control key. That is the whole system. Try it now on your own keyboard: press one of the eight letters below, then one of the letters that appear. Esc starts again.</p>
+    <div class="caps-row" id="caps-row"></div>
+    <div class="keylist glass" id="keylist" style="padding:14px" aria-live="polite"></div>
+    <p class="note" id="key-note" style="margin-top:14px">Waiting for a domain key.</p>
+  </div>
+</section>
+
+<section id="faceunlock" data-scene="pass" data-ch="Face Unlock">
+  <div class="wrap">
+    <p class="eyebrow">10 / Face Unlock</p>
+    <h2 class="vf">Look. It opens.</h2>
+    <div class="face-split">
+      <div>
+        <p class="react narrow">Record your face once, in about twenty seconds, and it starts working straight away. Sit down at a locked computer and the notch looks for you, shows how sure it is, and lets you in.</p>
+        <ul class="face-list">
+          <li><b>A match score every time.</b> The scan shows a percentage, whether it sees a live face, and keeps a history of every unlock.</li>
+          <li><b>Works in a nearly dark room.</b> It blends frames, lifts the shadows and can light your face with the screen.</li>
+          <li><b>More than one face.</b> Add family or a second look with glasses, and switch any of them off.</li>
+          <li><b>Stays on your computer.</b> Faces are stored as numbers, not pictures, encrypted on this machine. Nothing is uploaded.</li>
+        </ul>
+      </div>
+      <div class="face-demo glass" id="face-demo" data-s="scan" aria-label="Illustration of Face Unlock recognising a face" role="img">
+        <div class="fd-notch"><i></i><b id="fd-t">Looking for you</b><em id="fd-s">97% match</em></div>
+        <div class="fd-ring"><svg viewBox="0 0 200 200" aria-hidden="true"><circle class="t" cx="100" cy="100" r="92"/><circle class="p" cx="100" cy="100" r="92"/></svg>
+          <div class="fd-face"><svg viewBox="0 0 24 24" width="76" height="76" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M9 9v1M15 9v1M12 9v4h-1M9.5 16a4 4 0 0 0 5 0"/></svg></div>
+          <div class="fd-tick"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7"/></svg></div></div>
+        <div class="fd-read"><b id="fd-n">–</b><span id="fd-l">Looking for you…</span></div>
+      </div>
+    </div>
+    <div class="grid3">
+      <div class="glass card"><h3>Mac</h3><p>Opens the lock screen when it locks or wakes, by typing the password you saved in your Keychain once it's sure it's you.</p></div>
+      <div class="glass card"><h3>Linux</h3><p>Unlocks your session with no password stored, and can add face login for the login screen and sudo.</p></div>
+      <div class="glass card"><h3>Windows</h3><p>Sets up Windows Hello for the lock screen, and uses its own recognition to lock your PC when you walk away.</p></div>
+    </div>
+    <p class="note" style="margin-top:18px">Face Unlock is a convenience, like a smart lock on your front door. Keep a strong password too.</p>
+  </div>
+</section>
+
+<section id="studio" data-scene="pass" data-ch="Studio">
+  <div class="wrap">
+    <p class="eyebrow">11 / Studio</p>
+    <h2 class="vf">Thirty-one apps, built in</h2>
+    <p class="react narrow">Press A in HELIOS and a second layer opens: thirty-one full apps that share the same glass, the same theme and the same keyboard. Each one can pop out into its own window. Everything they keep stays on your computer.</p>
+    <div class="studio-grid"><div class="glass studio-app" style="--h:205"><i></i><b>Face Unlock</b><span>Replaces Windows Hello, Howdy, face unlock apps</span></div><div class="glass studio-app" style="--h:42"><i></i><b>Notes</b><span>Replaces Apple Notes, Bear</span></div>
+      <div class="glass studio-app" style="--h:210"><i></i><b>Tasks</b><span>Replaces Todoist, Reminders, Things</span></div>
+      <div class="glass studio-app" style="--h:190"><i></i><b>Board</b><span>Replaces Trello, kanban boards</span></div>
+      <div class="glass studio-app" style="--h:0"><i></i><b>Planner</b><span>Replaces Calendar, Fantastical</span></div>
+      <div class="glass studio-app" style="--h:25"><i></i><b>Journal</b><span>Replaces Day One, diaries</span></div>
+      <div class="glass studio-app" style="--h:230"><i></i><b>Writer</b><span>Replaces iA Writer, Ulysses</span></div>
+      <div class="glass studio-app" style="--h:280"><i></i><b>Flashcards</b><span>Replaces Anki, Quizlet</span></div>
+      <div class="glass studio-app" style="--h:150"><i></i><b>Habits</b><span>Replaces Streaks, Habitica</span></div>
+      <div class="glass studio-app" style="--h:12"><i></i><b>Focus</b><span>Replaces Be Focused, Session, Forest</span></div>
+      <div class="glass studio-app" style="--h:200"><i></i><b>Clock</b><span>Replaces Clock, alarms, timers</span></div>
+      <div class="glass studio-app" style="--h:330"><i></i><b>Countdowns</b><span>Replaces Countdown, birthday apps</span></div>
+      <div class="glass studio-app" style="--h:175"><i></i><b>Breathe</b><span>Replaces Calm, breathing apps</span></div>
+      <div class="glass studio-app" style="--h:345"><i></i><b>Sketch</b><span>Replaces Paint, whiteboard apps</span></div>
+      <div class="glass studio-app" style="--h:355"><i></i><b>Voice Memos</b><span>Replaces Voice Memos, recorders</span></div>
+      <div class="glass studio-app" style="--h:0"><i></i><b>Screen Recorder</b><span>Replaces QuickTime recording, Loom</span></div>
+      <div class="glass studio-app" style="--h:270"><i></i><b>Image Studio</b><span>Replaces Preview edits, Squoosh, resizers</span></div>
+      <div class="glass studio-app" style="--h:30"><i></i><b>Calculator</b><span>Replaces Calculator, Soulver</span></div>
+      <div class="glass studio-app" style="--h:95"><i></i><b>Converter</b><span>Replaces Unit and currency converters</span></div>
+      <div class="glass studio-app" style="--h:260"><i></i><b>Clipboard</b><span>Replaces Paste, Maccy, CopyClip</span></div>
+      <div class="glass studio-app" style="--h:300"><i></i><b>Snippets</b><span>Replaces TextExpander, aText</span></div>
+      <div class="glass studio-app" style="--h:120"><i></i><b>Generator</b><span>Replaces Password generators, dice apps</span></div>
+      <div class="glass studio-app" style="--h:160"><i></i><b>Dev Toolbox</b><span>Replaces DevUtils, CyberChef</span></div>
+      <div class="glass studio-app" style="--h:320"><i></i><b>Colors</b><span>Replaces ColorSlurp, Pastel, Digital Color Meter</span></div>
+      <div class="glass studio-app" style="--h:195"><i></i><b>Weather</b><span>Replaces Weather apps</span></div>
+      <div class="glass studio-app" style="--h:22"><i></i><b>Reader</b><span>Replaces Reeder, Feedly, NetNewsWire</span></div>
+      <div class="glass studio-app" style="--h:5"><i></i><b>Read Later</b><span>Replaces Pocket, Instapaper, bookmarks</span></div>
+      <div class="glass studio-app" style="--h:140"><i></i><b>Money</b><span>Replaces Budget and expense trackers</span></div>
+      <div class="glass studio-app" style="--h:100"><i></i><b>Renamer</b><span>Replaces Name Mangler, PowerRename</span></div>
+      <div class="glass studio-app" style="--h:175"><i></i><b>Speed Test</b><span>Replaces Speedtest, Fast.com</span></div>
+      <div class="glass studio-app" style="--h:140"><i></i><b>Activity</b><span>Replaces Activity Monitor, iStat Menus, Task Manager</span></div></div>
+  </div>
+</section>
+
+<section id="local" data-scene="pass" data-ch="Principles">
+  <div class="wrap">
+    <p class="eyebrow">12 / Principles</p>
+    <h2 class="vf">It stays on your machine</h2>
+    <p class="react narrow">An app that can change every setting on a computer has to earn that reach. These six rules are how HELIOS is built, and none of them is a setting you can turn off.</p>
+    <div class="grid3" id="principles"></div>
+  </div>
+</section>
+
+<section id="engine" class="pin" style="--len:360" data-scene="pin" data-ch="Under the glass">
+  <div class="stick">
+    <div class="eng">
+      <div>
+        <p class="eyebrow">13 / Under the glass</p>
+        <h2 class="vf" style="font-size:clamp(34px,5vw,76px)">Four thin layers</h2>
+        <div class="layers" id="layers" aria-hidden="true"></div>
+      </div>
+      <ol class="lyr" id="lyr"></ol>
+    </div>
+  </div>
+</section>
+
+<section id="atlas" data-ch="Control atlas">
+  <div class="wrap">
+    <p class="eyebrow">14 / Control atlas</p>
+    <h2 class="vf">Every chord</h2>
+    <p class="react narrow">Every chord in HELIOS, across eight domains. The app also has sliders, switches and lists for more besides. Read it straight through or filter by domain.</p>
+    <div class="filters glass" id="filters" role="group" aria-label="Filter by domain"></div>
+    <div class="atlas" id="atlas-list"></div>
+  </div>
+</section>
+
+<section id="roadmap" data-scene="pass" data-ch="Roadmap">
+  <div class="wrap">
+    <p class="eyebrow">15 / Roadmap</p>
+    <h2 class="vf">Built in the open order</h2>
+    <p class="react narrow">HELIOS ships a domain when every control in it is finished. This is the order.</p>
+    <ol class="road" id="road"></ol>
+  </div>
+</section>
+
+<section id="questions" data-ch="Questions">
+  <div class="wrap">
+    <p class="eyebrow">16 / Questions</p>
+    <h2 class="vf">Asked often</h2>
+    <div id="faq"></div>
+  </div>
+</section>
+
+<div class="band" aria-hidden="true"><div class="band-in"><span>One app</span><span>Every control</span><span>Three keys</span><span>One sheet of glass</span></div></div>
+
+<section id="get" data-scene="pass" data-ch="Get HELIOS">
+  <div class="wrap">
+    <p class="eyebrow" style="justify-content:center">17 / Get HELIOS</p>
+    <h2 class="vf mega" data-base="700" data-wd="100" data-amp="150">Take control</h2>
+    <p class="lede react" style="margin-inline:auto">One app. Every control. Three keys.</p>
+    <div class="cta" id="dl">
+      <a class="btn solid" id="dl-main" href="#get">Download HELIOS</a>
+    </div>
+    <div class="cta" id="dl-all" style="margin-top:12px">
+      <a class="btn" data-file="HELIOS-mac-arm64.dmg" href="#get">Mac · Apple Silicon (.dmg)</a>
+      <a class="btn" data-file="HELIOS-mac-x64.dmg" href="#get">Mac · Intel (.dmg)</a>
+      <a class="btn" data-file="HELIOS-windows-x64-setup.exe" href="#get">Windows (.exe)</a>
+      <a class="btn" data-file="HELIOS-windows-arm64-setup.exe" href="#get">Windows · ARM (.exe)</a>
+      <a class="btn" data-file="HELIOS-linux-x64.AppImage" href="#get">Linux (AppImage)</a>
+      <a class="btn" data-file="HELIOS-linux-x64.deb" href="#get">Ubuntu / Debian (.deb)</a>
+      <a class="btn" data-file="HELIOS-linux-arm64.AppImage" href="#get">Linux · ARM (AppImage)</a>
+      <a class="btn" data-file="HELIOS-linux-arm64.deb" href="#get">Debian · ARM (.deb)</a>
+    </div>
+    <div class="install glass" id="install">
+      <p><b>Mac</b> · Open the .dmg and drag HELIOS onto Applications. The first time, open System Settings › Privacy &amp; Security and click Open Anyway. Open it with ⌥ Space.</p>
+      <p><b>Windows</b> · Run the setup .exe and click Next. If SmartScreen appears, click More info › Run anyway. Remove it any time from Settings › Apps. Open it with Ctrl Alt Space.</p>
+      <p><b>Linux</b> · Make the AppImage executable and double-click it, or install the .deb with <code>sudo apt install ./HELIOS-linux-x64.deb</code>. Open it with Ctrl Alt Space.</p>
+      <p><b>Quitting</b> · Click <b>Quit HELIOS</b> at the bottom of the sidebar, the power button at the top, or press ⌘Q / Ctrl+Q while HELIOS is open.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer>HELIOS · You reached the end. <a href="#top">Back to the top</a></footer>
+
+<script src="js/config.js?v=24"></script>
+<script src="js/data.js?v=24"></script>
+<script src="js/app.js?v=24"></script>
+<script src="js/fx.js?v=24"></script>
+<script src="js/download.js?v=24"></script>
+</body>
+</html>

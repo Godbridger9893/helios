@@ -1,0 +1,50 @@
+/* Points every download button at the right file and picks the best one for this visitor. */
+(() => {
+  "use strict";
+  const base = String(window.HELIOS_DOWNLOADS || "download/").replace(/\/?$/, "/");
+  const links = [...document.querySelectorAll("#dl-all [data-file]")];
+  /* Only offer files that were actually published. publish.sh writes HELIOS_FILES; without it nothing is offered. */
+  const published = Array.isArray(window.HELIOS_FILES) && !/^download\/?$/.test(base) ? window.HELIOS_FILES : [];
+  links.forEach(a => { if (!published.includes(a.dataset.file)) { a.hidden = true; return; } a.href = base + a.dataset.file; a.removeAttribute("download"); });
+  const ua = navigator.userAgent, plat = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "";
+  const isMac = /Mac/i.test(plat) && !/iPhone|iPad/i.test(ua), isWin = /Win/i.test(plat), isLinux = /Linux/i.test(plat) && !/Android/i.test(ua);
+  const mobile = /iPhone|iPad|Android/i.test(ua) || (isMac && navigator.maxTouchPoints > 1);
+  const main = document.getElementById("dl-main");
+  const pick = f => links.find(a => a.dataset.file === f && !a.hidden);
+  let best = null, label = "Download HELIOS";
+  if (mobile) { label = "HELIOS is for Mac, Windows and Linux"; }
+  else if (isMac) {
+    best = pick("HELIOS-mac-arm64.dmg") || pick("HELIOS-mac-x64.dmg"); label = "Download for Mac";
+    try { const gl = document.createElement("canvas").getContext("webgl"); const r = gl && gl.getExtension("WEBGL_debug_renderer_info"); const g = r ? gl.getParameter(r.UNMASKED_RENDERER_WEBGL) : ""; if (/Intel/i.test(g) && pick("HELIOS-mac-x64.dmg")) { best = pick("HELIOS-mac-x64.dmg"); label = "Download for Intel Mac"; } } catch (e) {}
+  } else if (isWin) { best = pick("HELIOS-windows-x64-setup.exe"); label = "Download for Windows"; }
+  else if (isLinux) { best = pick("HELIOS-linux-x64.AppImage"); label = "Download for Linux"; if (/aarch64|arm/i.test(ua) && pick("HELIOS-linux-arm64.AppImage")) { best = pick("HELIOS-linux-arm64.AppImage"); label = "Download for Linux (ARM)"; } }
+  if (!published.length) { label = "Downloads are being published. Check back soon."; best = null; }
+  else if (!best && !mobile) { best = links.find(a => !a.hidden); }
+  main.textContent = label;
+  const hero = document.getElementById("dl-hero"); if (hero) hero.textContent = mobile || !published.length ? "Get HELIOS" : label;
+  if (best) { main.href = best.href; best.classList.add("here"); }
+  else { main.href = "#install"; main.setAttribute("aria-disabled", "true"); }
+  /* Windows on ARM reports its architecture through client hints */
+  if (isWin && navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) {
+    navigator.userAgentData.getHighEntropyValues(["architecture"]).then(v => { if (v.architecture === "arm") { const a = pick("HELIOS-windows-arm64-setup.exe"); if (a) { best && best.classList.remove("here"); a.classList.add("here"); main.href = a.href; main.textContent = "Download for Windows (ARM)"; if (hero) hero.textContent = main.textContent; } } }).catch(() => {});
+  }
+  /* Face Unlock illustration: scan, check, recognised, repeat */
+  const fd = document.getElementById("face-demo");
+  if (fd) {
+    const T = document.getElementById("fd-t"), N = document.getElementById("fd-n"), L = document.getElementById("fd-l"), S = document.getElementById("fd-s");
+    const steps = [["scan", "Looking for you", "–", "Looking for you…", 1700], ["check", "Checking", "", "Checking it's really you…", 1300], ["ok", "Welcome back", "", "It's you", 2600]];
+    let i = 0, shown = false, score = 97;
+    const run = () => { const [s, t, n, l, ms] = steps[i]; if (s === "check") score = 94 + Math.floor(Math.random() * 6); fd.dataset.s = s; T.textContent = t; L.textContent = l; N.textContent = s === "scan" ? n : (s === "check" ? score - 9 : score) + "%"; S.textContent = score + "% match"; i = (i + 1) % steps.length; setTimeout(run, ms); };
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { fd.dataset.s = "ok"; T.textContent = "Welcome back"; N.textContent = "97%"; L.textContent = "It's you"; }
+    else new IntersectionObserver((es, o) => { if (es[0].isIntersecting && !shown) { shown = true; o.disconnect(); run(); } }, { threshold: .3 }).observe(fd);
+  }
+  /* the film: plays muted on view, with a button for sound */
+  const v = document.getElementById("film-v"), box = v && v.closest(".film"), btn = document.getElementById("film-play");
+  if (v) {
+    v.addEventListener("error", () => { box.classList.add("unavailable"); btn.textContent = "The film plays on the published site"; btn.disabled = true; });
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && v.muted && !matchMedia("(prefers-reduced-motion: reduce)").matches) v.play().catch(() => {}); else if (!e.isIntersecting) v.pause(); }), { threshold: .45 });
+    io.observe(v);
+    btn.addEventListener("click", () => { v.muted = false; v.currentTime = 0; v.loop = false; v.controls = true; v.play().then(() => box.classList.add("playing")).catch(() => {}); });
+    v.addEventListener("ended", () => { box.classList.remove("playing"); v.muted = true; v.loop = true; v.controls = false; v.play().catch(() => {}); });
+  }
+})();

@@ -1,0 +1,58 @@
+"use strict";
+const H = window.helios, $ = s => document.querySelector(s);
+const pad = n => String(n).padStart(2, "0");
+let st = null, open = false, leaveT = 0, eyeT = 0;
+const isl = $("#isl");
+let faceOn = false;
+const setOpen = o => { if (faceOn && o) return; if (o === open) return; open = o; H.act("island.open", o); };
+/* Face Unlock: show the scan, the welcome, or the "try again" state; hovering retries a scan that gave up */
+H.on("face", d => {
+  if (!d || !d.hud) return; const c = document.body.classList;
+  c.remove("match", "fail", "warm", "bad");
+  if (d.hud === "off") { faceOn = false; c.remove("face"); return; }
+  faceOn = true; c.remove("open"); c.add("face"); if (d.hud === "match" || d.hud === "fail") c.add(d.hud); else if (d.tone) c.add(d.tone);
+  $("#fhud-t").textContent = d.text || ""; $("#fhud-s").textContent = d.score ? d.score + "% match" : "";
+});
+isl.addEventListener("mouseenter", () => { if (faceOn && document.body.classList.contains("fail")) H.face.retry(); });
+H.on("island", d => { document.body.classList.toggle("open", d.open); open = d.open; });
+isl.addEventListener("mouseenter", () => { clearTimeout(leaveT); setOpen(true); });
+document.addEventListener("mouseleave", () => { clearTimeout(leaveT); leaveT = setTimeout(() => setOpen(false), 350); });
+isl.addEventListener("mouseenter", () => clearTimeout(leaveT));
+document.addEventListener("dragenter", e => { e.preventDefault(); clearTimeout(leaveT); setOpen(true); });
+isl.addEventListener("click", e => { if (faceOn) return; if (e.target.closest(".mini") || (!open && !e.target.closest("button"))) H.act("panel.show"); });
+const drop = $("#drop");
+drop.addEventListener("dragover", e => { e.preventDefault(); drop.classList.add("over"); });
+drop.addEventListener("dragleave", () => drop.classList.remove("over"));
+drop.addEventListener("drop", e => { e.preventDefault(); drop.classList.remove("over"); const ps = [...e.dataTransfer.files].map(f => H.pathFor(f)).filter(Boolean); if (ps.length) H.act("shelf.add", ps); });
+document.addEventListener("dragover", e => e.preventDefault());
+document.addEventListener("drop", e => e.preventDefault());
+$("#prev").innerHTML = ICON("prev", 13); $("#next").innerHTML = ICON("next", 13);
+[["q-mute", "mute"], ["q-awake", "cup"], ["q-dark", "moon"], ["q-wifi", "wifi"]].forEach(([id, n]) => ($("#" + id).innerHTML = ICON(n, 17)));
+$("#prev").onclick = () => H.act("media.cmd", "prev"); $("#play").onclick = () => H.act("media.cmd", "playpause"); $("#next").onclick = () => H.act("media.cmd", "next");
+$("#q-mute").onclick = () => H.act("mute.toggle"); $("#q-dark").onclick = () => H.act("dark.toggle"); $("#q-wifi").onclick = () => H.act("wifi.toggle");
+$("#q-awake").onclick = () => H.act("awake.set", st && st.awake.on ? 0 : 60);
+$("#open").onclick = () => { setOpen(false); H.act("panel.show"); };
+const paint = () => {
+  if (!st) return;
+  const m = st.media, playing = m && m.state === "playing", now = new Date();
+  document.documentElement.style.setProperty("--accent", st.settings.accent);
+  $("#eq").classList.toggle("off", !playing);
+  $("#t").textContent = m ? m.title || "Nothing playing" : "HELIOS"; $("#a").textContent = m ? m.artist || m.app : "Nothing playing";
+  $("#art").style.backgroundImage = m && m.art ? `url("${m.art}")` : "";
+  $("#play").innerHTML = ICON(playing ? "pause" : "play", 13); ["prev", "play", "next"].forEach(id => ($("#" + id).disabled = !m));
+  $("#clock").textContent = pad(now.getHours()) + ":" + pad(now.getMinutes());
+  const b = st.battery; $("#bat").textContent = b && b.present ? `${b.pct}% · ${b.state}` : "On power";
+  const tl = st.timer.endsAt ? Math.max(0, Math.round((st.timer.endsAt - Date.now()) / 1000)) : 0;
+  const clk = pad(now.getHours()) + ":" + pad(now.getMinutes()), mm = st.settings.islandMini || "auto";
+  $("#mini-r").textContent = tl ? pad(tl / 60 | 0) + ":" + pad(tl % 60) : mm === "clock" ? clk : mm === "cpu" ? st.stats.cpu + "% CPU" : b && b.present ? b.pct + "%" : clk;
+  document.body.classList.toggle("glassy", st.settings.islandStyle === "glass");
+  const chips = []; if (tl) chips.push(`<span class="chip hot">${pad(tl / 60 | 0)}:${pad(tl % 60)}</span>`); if (st.awake.on) chips.push(`<span class="chip">awake</span>`); if (st.settings.shelf.length) chips.push(`<span class="chip">${st.settings.shelf.length} shelved</span>`);
+  $("#chips").innerHTML = chips.join("");
+  $("#q-mute").setAttribute("aria-pressed", !!(st.sound && st.sound.muted)); $("#q-awake").setAttribute("aria-pressed", !!st.awake.on);
+  $("#q-dark").setAttribute("aria-pressed", !!st.dark); $("#q-wifi").setAttribute("aria-pressed", !!(st.wifi && st.wifi.on));
+  $("#drop-t").textContent = st.settings.shelf.length ? `Drop files · ${st.settings.shelf.length} on shelf` : "Drop files to shelf";
+};
+H.on("state", s => { st = s; paint(); });
+H.on("eyebreak", d => { let n = d.seconds; document.body.classList.add("eyeon"); $("#eye-n").textContent = n; clearInterval(eyeT); eyeT = setInterval(() => { n--; $("#eye-n").textContent = n; if (n <= 0) { clearInterval(eyeT); document.body.classList.remove("eyeon"); } }, 1000); });
+setInterval(paint, 1000);
+H.state().then(s => { st = s; paint(); });

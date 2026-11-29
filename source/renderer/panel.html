@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https: data: file: blob:; media-src 'self' file: blob: data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'wasm-unsafe-eval'; font-src 'self'; connect-src 'self' file: data: blob:; worker-src 'self' blob:">
+<title>HELIOS</title>
+<link rel="stylesheet" href="panel.css">
+<link rel="stylesheet" href="studio.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="side">
+    <div class="logo"><i></i>HELIOS</div>
+    <nav id="nav" aria-label="Sections"></nav>
+    <div class="grow"></div>
+    <div class="perm" id="perm"></div>
+    <button class="quit-btn" id="quit" title="Quit HELIOS completely"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 3v9"/><path d="M6.3 7.3a8 8 0 1 0 11.4 0"/></svg>Quit HELIOS</button>
+  </aside>
+  <section class="main">
+    <header class="top">
+      <h1 id="title">Home</h1>
+      <div class="search"><input id="q" type="search" placeholder="Search every control, or press a domain key…" autocomplete="off" spellcheck="false" aria-label="Command bar"></div>
+      <span class="badge" id="preview" hidden>Preview data</span>
+      <button class="chip-btn" id="close" aria-label="Close HELIOS" title="Hide HELIOS (it keeps running in the menu bar)">Esc</button>
+      <button class="chip-btn power" id="quit2" aria-label="Quit HELIOS" title="Quit HELIOS completely"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 3v9"/><path d="M6.3 7.3a8 8 0 1 0 11.4 0"/></svg></button>
+    </header>
+    <div class="scroll" id="scroll"><div class="grid" id="grid"></div></div>
+  </section>
+  <div class="pal" id="pal" hidden><ul id="pal-list" role="listbox"></ul></div>
+  <div class="toast" id="toast" role="status"></div>
+  <div class="chord-hint" id="chord"></div>
+</div>
+<script src="icons.js"></script>
+<script src="panel.js"></script>
+<script src="extras.js"></script>
+<script src="studio.js"></script>
+<script src="apps-write.js"></script>
+<script src="apps-time.js"></script>
+<script src="apps-tools.js"></script>
+<script src="apps-make.js"></script>
+<script src="apps-world.js"></script>
+<script src="apps-face.js"></script>
+</body>
+</html>
