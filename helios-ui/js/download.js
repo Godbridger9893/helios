@@ -20,13 +20,15 @@
   else if (isLinux) { best = pick("HELIOS-linux-x64.AppImage"); label = "Download for Linux"; if (/aarch64|arm/i.test(ua) && pick("HELIOS-linux-arm64.AppImage")) { best = pick("HELIOS-linux-arm64.AppImage"); label = "Download for Linux (ARM)"; } }
   if (!published.length) { label = "Downloads are being published. Check back soon."; best = null; }
   else if (!best && !mobile) { best = links.find(a => !a.hidden); }
-  main.textContent = label;
-  const hero = document.getElementById("dl-hero"); if (hero) hero.textContent = mobile || !published.length ? "Get HELIOS" : label;
+  const DL_IC = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>';
+  const setBtn = (el, txt) => { if (!el) return; el.innerHTML = DL_IC + "<span></span>"; el.lastElementChild.textContent = txt; };
+  setBtn(main, label);
+  const hero = document.getElementById("dl-hero"); if (hero) setBtn(hero, mobile || !published.length ? "Get HELIOS" : label);
   if (best) { main.href = best.href; best.classList.add("here"); }
   else { main.href = "#install"; main.setAttribute("aria-disabled", "true"); }
   /* Windows on ARM reports its architecture through client hints */
   if (isWin && navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) {
-    navigator.userAgentData.getHighEntropyValues(["architecture"]).then(v => { if (v.architecture === "arm") { const a = pick("HELIOS-windows-arm64-setup.exe"); if (a) { best && best.classList.remove("here"); a.classList.add("here"); main.href = a.href; main.textContent = "Download for Windows (ARM)"; if (hero) hero.textContent = main.textContent; } } }).catch(() => {});
+    navigator.userAgentData.getHighEntropyValues(["architecture"]).then(v => { if (v.architecture === "arm") { const a = pick("HELIOS-windows-arm64-setup.exe"); if (a) { best && best.classList.remove("here"); a.classList.add("here"); main.href = a.href; setBtn(main, "Download for Windows (ARM)"); setBtn(hero, "Download for Windows (ARM)"); } } }).catch(() => {});
   }
   /* Face Unlock illustration: scan, check, recognised, repeat */
   const fd = document.getElementById("face-demo");

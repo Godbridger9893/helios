@@ -282,8 +282,30 @@ const paintChrome = () => {
 };
 const hk = a => MACUI ? String(a).replace(/Control\+?/g, "⌃").replace(/Alt\+?/g, "⌥").replace(/Shift\+?/g, "⇧").replace(/(Command|CommandOrControl|Cmd)\+?/g, "⌘") : String(a).replace(/Control/g, "Ctrl").replace(/Command/g, "Win");
 const snapHint = () => MACUI ? "⌃⌥ + arrows, C, D F G, ↩, N" : hk((st && st.snapMod) || "Control+Alt") + " + arrows, C, D F G, Enter, N";
-let lastToast = 0, toastT = 0;
-const toast = t => { const el = $("#toast"); el.textContent = t.msg; el.className = "toast on" + (t.kind === "warn" ? " warn" : ""); clearTimeout(toastT); toastT = setTimeout(() => (el.className = "toast"), 2600); };
+let lastToast = 0;
+const toast = t => {
+  const stack = $("#toast"); if (!stack || !t || !t.msg) return;
+  const kind = t.kind === "warn" ? "warn" : t.kind === "error" ? "error" : t.kind === "info" ? "info" : "ok";
+  const ic = kind === "warn" || kind === "error" ? ICON("warn", 15) : kind === "info" ? ICON("info", 15) : ICON("check", 15);
+  const item = document.createElement("div");
+  item.className = "sn-toast";
+  item.dataset.kind = kind;
+  item.setAttribute("role", "status");
+  item.innerHTML = `<span class="sn-ic">${ic}</span><span class="sn-msg">${esc(t.msg)}</span><button class="sn-x" type="button" aria-label="Dismiss">${ICON("x", 13)}</button>`;
+  const dismiss = () => {
+    if (item.dataset.out) return;
+    item.dataset.out = "1";
+    item.classList.remove("on");
+    setTimeout(() => item.remove(), 220);
+  };
+  let timer = setTimeout(dismiss, t.duration || 3200);
+  item.addEventListener("pointerenter", () => clearTimeout(timer));
+  item.addEventListener("pointerleave", () => { timer = setTimeout(dismiss, 1600); });
+  $(".sn-x", item).onclick = dismiss;
+  stack.appendChild(item);
+  while (stack.children.length > 3) stack.firstElementChild.remove();
+  requestAnimationFrame(() => item.classList.add("on"));
+};
 
 /* ---------- customise ---------- */
 const ACCENTS = ["#2a679b", "#ff8652", "#7a5af8", "#2f9e6b", "#d6457a", "#0c1a28"];
@@ -380,7 +402,7 @@ addEventListener("keydown", e => {
 });
 
 /* ---------- nav ---------- */
-$("#nav").innerHTML = PAGES.map(p => `<button class="nav" data-p="${p[0]}">${p[1]}${p[2] && p[2] !== "," ? `<kbd>${p[2]}</kbd>` : p[2] === "," ? `<kbd>${MACUI ? "⌘," : "Ctrl ,"}</kbd>` : ""}</button>`).join("");
+$("#nav").innerHTML = PAGES.map(p => `<button class="nav" data-p="${p[0]}"><span class="nav-ic">${ICON(p[0], 15)}</span><span class="nav-lbl">${p[1]}</span>${p[2] && p[2] !== "," ? `<kbd>${p[2]}</kbd>` : p[2] === "," ? `<kbd>${MACUI ? "⌘," : "Ctrl ,"}</kbd>` : ""}</button>`).join("");
 $("#nav").onclick = e => { const b = e.target.closest("[data-p]"); if (b) go(b.dataset.p); };
 $("#close").onclick = () => H.act("panel.hide");
 /* quitting: a button in the sidebar, one in the top bar, ${MACUI ? "⌘" : "Ctrl+"}Q, and "Quit HELIOS" in the command bar */
