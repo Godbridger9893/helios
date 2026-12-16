@@ -410,7 +410,7 @@ const quitApp = () => { toast({ msg: "Quitting HELIOS…" }); setTimeout(() => H
 $("#quit").onclick = quitApp; $("#quit2").onclick = quitApp; ACTIONS.push(A("I", "Q", "Quit HELIOS", "app.quit"));
 $("#quit").title = `Quit HELIOS completely (${MACUI ? "⌘Q" : "Ctrl+Q"})`;
 addEventListener("keydown", e => { if ((MACUI ? e.metaKey : e.ctrlKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase() === "q") { e.preventDefault(); quitApp(); } }, true);
-grid.addEventListener("pointermove", e => { const t = e.target.closest(".tile"); if (t) { const r = t.getBoundingClientRect(); t.style.setProperty("--mx", (e.clientX - r.left) + "px"); t.style.setProperty("--my", (e.clientY - r.top) + "px"); } }, { passive: true });
+document.addEventListener("pointermove", e => { const t = e.target.closest && e.target.closest(".tile,.btn,.sx-app,.sx-card"); if (t) { const r = t.getBoundingClientRect(); t.style.setProperty("--mx", (e.clientX - r.left) + "px"); t.style.setProperty("--my", (e.clientY - r.top) + "px"); } }, { passive: true });
 
 /* ---------- live ---------- */
 let capsKey = "";

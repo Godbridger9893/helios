@@ -65,10 +65,18 @@ $$(".fact b").forEach(b => {
   }), { threshold: .6 }).observe(b);
 });
 
-/* magnetic buttons */
+/* magnetic liquid-glass buttons + pointer-tracked specular caustic refraction */
 document.addEventListener("pointermove", e => {
-  const b = e.target.closest && e.target.closest(".btn");
-  if (b) { const r = b.getBoundingClientRect(); b.style.translate = `${(e.clientX - r.left - r.width / 2) * .22}px ${(e.clientY - r.top - r.height / 2) * .3}px`; b._mag = true; }
+  const surf = e.target.closest && e.target.closest(".btn,.glass");
+  if (surf) {
+    const r = surf.getBoundingClientRect();
+    surf.style.setProperty("--mx", `${(e.clientX - r.left).toFixed(1)}px`);
+    surf.style.setProperty("--my", `${(e.clientY - r.top).toFixed(1)}px`);
+    if (surf.classList.contains("btn")) {
+      surf.style.translate = `${((e.clientX - r.left - r.width / 2) * .18).toFixed(2)}px ${((e.clientY - r.top - r.height / 2) * .24).toFixed(2)}px`;
+      surf._mag = true;
+    }
+  }
 }, { passive: true });
 document.addEventListener("pointerout", e => { const b = e.target.closest && e.target.closest(".btn"); if (b && b._mag && !b.contains(e.relatedTarget)) { b.style.translate = ""; b._mag = false; } });
 
