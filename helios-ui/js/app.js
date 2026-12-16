@@ -112,7 +112,7 @@ const drawBar = () => {
   barList.innerHTML = barHits.length ? barHits.map((c, i) => `<li role="option" id="bo-${i}" data-i="${i}" aria-selected="${i === barSel}">${chord(c.d, c.k)}<b>${c.dn} › ${c.name}</b><em>${c.desc}</em></li>`).join("") : `<li><em>No control matches. Try “dark” or “snap”.</em></li>`;
   barIn.setAttribute("aria-activedescendant", barHits.length ? "bo-" + barSel : "");
 };
-const runBar = i => { const c = barHits[i]; if (c) barNote.textContent = `Demo: HELIOS would run ${c.dn} › ${c.name}.`; };
+const runBar = i => { const c = barHits[i]; if (c) { barNote.textContent = `Demo: HELIOS would run ${c.dn} › ${c.name}.`; if (window.siteToast) window.siteToast(`${c.dn} › ${c.name}`, "ok"); } };
 barIn.addEventListener("input", () => { barSel = 0; drawBar(); });
 barIn.addEventListener("keydown", e => {
   if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); barSel = clamp(barSel + (e.key === "ArrowDown" ? 1 : -1), 0, barHits.length - 1); drawBar(); }
@@ -128,8 +128,67 @@ const meters = $$(".meter", $("#meters")).map(m => ({ bar: $("i", m), out: $("ou
 $("#caps").innerHTML = D.day.map(s => `<li><h3>${s.name}</h3><p>${s.text}</p></li>`).join("");
 const caps = $$("#caps li"), clock = $("#clock"), sky = $(".sky");
 
-/* labs */
-$("#density").addEventListener("input", e => { const v = +e.target.value; $("#density-o").textContent = v; root.style.setProperty("--blur", v + "px"); root.style.setProperty("--fill", (.14 + v / 40 * .62).toFixed(2)); });
+/* Sonner-style clear liquid glass toasts for interactive website demos */
+window.siteToast = (msg, kind = "info") => {
+  const stack = $("#site-toast"); if (!stack || !msg) return;
+  const ic = kind === "ok"
+    ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>'
+    : kind === "warn"
+      ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>'
+      : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>';
+  const el = document.createElement("div");
+  el.className = "sn-toast"; el.dataset.kind = kind;
+  el.innerHTML = `${ic}<span></span>`; el.lastElementChild.textContent = msg;
+  stack.appendChild(el);
+  while (stack.children.length > 3) stack.firstElementChild.remove();
+  requestAnimationFrame(() => el.classList.add("on"));
+  setTimeout(() => { el.classList.remove("on"); setTimeout(() => el.remove(), 260); }, 2600);
+};
+
+/* sync custom liquid glass range slider fill tracks across the whole site */
+const syncRange = r => { const min = +r.min || 0, max = +r.max || 100; r.style.setProperty("--pct", (((+r.value - min) / (max - min)) * 100).toFixed(1) + "%"); };
+$$("input[type=range]").forEach(r => { syncRange(r); r.addEventListener("input", () => syncRange(r)); });
+
+/* Liquid Glass Material Lab: blur, tint, refraction, presets + 1:1 draggable optical lens */
+const applyGlass = (blur, tint, sat) => {
+  root.style.setProperty("--blur", blur + "px");
+  root.style.setProperty("--fill", (tint / 100).toFixed(2));
+  root.style.setProperty("--sat", (sat / 100).toFixed(2));
+  const d = $("#density"), c = $("#clarity"), rf = $("#refract");
+  if (d) { d.value = blur; $("#density-o").textContent = blur + "px"; syncRange(d); }
+  if (c) { c.value = tint; $("#clarity-o").textContent = tint + "%"; syncRange(c); }
+  if (rf) { rf.value = sat; $("#refract-o").textContent = sat + "%"; syncRange(rf); }
+};
+const GLASS_PRESETS = { crystal: [22, 18, 215], water: [10, 8, 260], ice: [34, 34, 175], smoke: [26, 12, 140] };
+$("#density").addEventListener("input", e => applyGlass(+e.target.value, +($("#clarity") ? $("#clarity").value : 18), +($("#refract") ? $("#refract").value : 215)));
+if ($("#clarity")) $("#clarity").addEventListener("input", e => applyGlass(+$("#density").value, +e.target.value, +$("#refract").value));
+if ($("#refract")) $("#refract").addEventListener("input", e => applyGlass(+$("#density").value, +$("#clarity").value, +e.target.value));
+if ($("#glass-presets")) {
+  $("#glass-presets").addEventListener("click", e => {
+    const b = e.target.closest("button[data-p]"); if (!b) return;
+    pressOne($("#glass-presets"), b);
+    const p = GLASS_PRESETS[b.dataset.p]; if (p) { applyGlass(...p); window.siteToast(`Liquid Glass: ${b.textContent}`, "ok"); }
+  });
+}
+const lgStage = $("#lg-stage"), lgDrop = $("#lg-droplet");
+if (lgStage && lgDrop) {
+  let drag = false, ox = 0, oy = 0;
+  const moveDrop = (cx, cy) => {
+    const sr = lgStage.getBoundingClientRect(), dr = lgDrop.getBoundingClientRect();
+    const padX = dr.width / 2 + 10, padY = dr.height / 2 + 10;
+    const x = clamp(cx - sr.left - ox, padX, sr.width - padX);
+    const y = clamp(cy - sr.top - oy, padY, sr.height - padY);
+    lgDrop.style.left = x + "px"; lgDrop.style.top = y + "px";
+  };
+  lgDrop.addEventListener("pointerdown", e => {
+    drag = true; lgDrop.classList.add("dragging"); lgDrop.setPointerCapture(e.pointerId);
+    const dr = lgDrop.getBoundingClientRect();
+    ox = e.clientX - (dr.left + dr.width / 2); oy = e.clientY - (dr.top + dr.height / 2);
+  });
+  lgDrop.addEventListener("pointermove", e => { if (drag) moveDrop(e.clientX, e.clientY); });
+  const endDrop = () => { drag = false; lgDrop.classList.remove("dragging"); };
+  lgDrop.addEventListener("pointerup", endDrop); lgDrop.addEventListener("pointercancel", endDrop);
+}
 const M = { radius: 230, mode: "spot" };
 const modeNotes = { spot: "Spot: tiles flip under the pointer and close quickly.", wake: "Wake: tiles stay open and leave a long trail behind the pointer.", tide: "Tide: slow waves cross the field while the pointer still works." };
 $("#mode").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; pressOne($("#mode"), b); M.mode = b.dataset.v; $("#mode-note").textContent = modeNotes[M.mode]; });
@@ -149,6 +208,7 @@ const setDom = k => {
 const fire = (k, c) => {
   $$("div", keylist).forEach(x => x.classList.toggle("hit", x.dataset.c === c[0]));
   keyNote.textContent = `${k} ${c[0]} runs ${c[1]}. ${c[2]} Press a domain key for the next chord.`; kdDone = true;
+  if (window.siteToast) window.siteToast(`${k} ${c[0]} · ${c[1]}`, "ok");
 };
 capsRow.addEventListener("click", e => { const b = e.target.closest(".keycap"); if (b) setDom(b.dataset.k); });
 keylist.addEventListener("click", e => { const x = e.target.closest("[data-c]"); if (x && kd) fire(kd, D.atlas[kd].find(c => c[0] === x.dataset.c)); });

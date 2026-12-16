@@ -30,13 +30,32 @@
   if (isWin && navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) {
     navigator.userAgentData.getHighEntropyValues(["architecture"]).then(v => { if (v.architecture === "arm") { const a = pick("HELIOS-windows-arm64-setup.exe"); if (a) { best && best.classList.remove("here"); a.classList.add("here"); main.href = a.href; setBtn(main, "Download for Windows (ARM)"); setBtn(hero, "Download for Windows (ARM)"); } } }).catch(() => {});
   }
-  /* Face Unlock illustration: scan, check, recognised, repeat */
+  /* Face Unlock illustration: scan, check, recognised + interactive scenario tester */
   const fd = document.getElementById("face-demo");
   if (fd) {
     const T = document.getElementById("fd-t"), N = document.getElementById("fd-n"), L = document.getElementById("fd-l"), S = document.getElementById("fd-s");
     const steps = [["scan", "Looking for you", "–", "Looking for you…", 1700], ["check", "Checking", "", "Checking it's really you…", 1300], ["ok", "Welcome back", "", "It's you", 2600]];
-    let i = 0, shown = false, score = 97;
-    const run = () => { const [s, t, n, l, ms] = steps[i]; if (s === "check") score = 94 + Math.floor(Math.random() * 6); fd.dataset.s = s; T.textContent = t; L.textContent = l; N.textContent = s === "scan" ? n : (s === "check" ? score - 9 : score) + "%"; S.textContent = score + "% match"; i = (i + 1) % steps.length; setTimeout(run, ms); };
+    let i = 0, shown = false, score = 97, loopT = 0;
+    const run = () => { const [s, t, n, l, ms] = steps[i]; if (s === "check") score = 94 + Math.floor(Math.random() * 6); fd.dataset.s = s; T.textContent = t; L.textContent = l; N.textContent = s === "scan" ? n : (s === "check" ? score - 9 : score) + "%"; S.textContent = score + "% match"; i = (i + 1) % steps.length; loopT = setTimeout(run, ms); };
+    const sim = mode => {
+      clearTimeout(loopT);
+      fd.dataset.s = "scan"; T.textContent = mode === "dark" ? "Boosting low light…" : "Looking for you"; N.textContent = "–"; L.textContent = mode === "dark" ? "3% room light · lifting shadows…" : "Scanning face geometry…";
+      loopT = setTimeout(() => {
+        fd.dataset.s = "check"; T.textContent = "Liveness check"; N.textContent = mode === "deny" ? "31%" : mode === "dark" ? "81%" : "89%"; L.textContent = "Checking depth & motion…";
+        loopT = setTimeout(() => {
+          if (mode === "deny") {
+            fd.dataset.s = "deny"; T.textContent = "Not recognised"; N.textContent = "28%"; L.textContent = "Stays locked · hover to retry";
+            if (window.siteToast) window.siteToast("Face Unlock: unrecognised face blocked", "warn");
+          } else {
+            const sc = mode === "dark" ? 89 : 98;
+            fd.dataset.s = "ok"; T.textContent = "Welcome back"; N.textContent = sc + "%"; S.textContent = sc + "% match"; L.textContent = mode === "dark" ? "Unlocked in 3% dark room" : "It's you · unlocked";
+            if (window.siteToast) window.siteToast(`Face Unlock: ${sc}% match`, "ok");
+          }
+        }, 700);
+      }, 650);
+    };
+    const ctrls = document.getElementById("fd-controls");
+    if (ctrls) ctrls.addEventListener("click", e => { const b = e.target.closest("[data-sim]"); if (b) sim(b.dataset.sim); });
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) { fd.dataset.s = "ok"; T.textContent = "Welcome back"; N.textContent = "97%"; L.textContent = "It's you"; }
     else new IntersectionObserver((es, o) => { if (es[0].isIntersecting && !shown) { shown = true; o.disconnect(); run(); } }, { threshold: .3 }).observe(fd);
   }

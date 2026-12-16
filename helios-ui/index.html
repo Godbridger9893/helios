@@ -13,8 +13,8 @@
 <meta property="og:description" content="One app for Mac, Windows and Linux. Every control three keys away, 31 built-in apps and Face Unlock that runs entirely on your computer.">
 <meta property="og:image" content="https://helios-ui-app.vercel.app/media/helios-ad-poster.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="css/fonts.css?v=26">
-<link rel="stylesheet" href="css/helios.css?v=26">
+<link rel="stylesheet" href="css/fonts.css?v=27">
+<link rel="stylesheet" href="css/helios.css?v=27">
 </head>
 <body>
 <canvas id="mirrors" aria-hidden="true"></canvas>
@@ -130,9 +130,27 @@
     </div>
     <div>
       <div class="lab glass">
-        <h3>Change the density</h3>
-        <div class="row"><label for="density">Density</label><input type="range" id="density" min="0" max="40" value="18"><output for="density" id="density-o">18</output></div>
-        <p class="note">This slider changes every glass panel on the page.</p>
+        <h3>Tune the Liquid Glass</h3>
+        <div class="seg" id="glass-presets" role="group" aria-label="Liquid Glass presets">
+          <button type="button" data-p="crystal" aria-pressed="true">Crystal Clear</button>
+          <button type="button" data-p="water" aria-pressed="false">Water Drop</button>
+          <button type="button" data-p="ice" aria-pressed="false">Frosted Ice</button>
+          <button type="button" data-p="smoke" aria-pressed="false">Smoked</button>
+        </div>
+        <div class="row"><label for="density">Blur</label><input type="range" id="density" min="0" max="40" value="22"><output for="density" id="density-o">22px</output></div>
+        <div class="row"><label for="clarity">Tint</label><input type="range" id="clarity" min="4" max="44" value="18"><output for="clarity" id="clarity-o">18%</output></div>
+        <div class="row"><label for="refract">Refraction</label><input type="range" id="refract" min="110" max="280" value="215"><output for="refract" id="refract-o">215%</output></div>
+        <div class="lg-stage" id="lg-stage" aria-label="Draggable Liquid Glass optical lens">
+          <div class="lg-bg-art" aria-hidden="true">
+            <span class="lg-blob a"></span><span class="lg-blob b"></span><span class="lg-blob c"></span>
+            <div class="lg-bg-type">HELIOS<span>LIQUID GLASS · DRAG THE LENS</span></div>
+          </div>
+          <div class="lg-droplet" id="lg-droplet" role="slider" tabindex="0" aria-label="Drag liquid glass lens">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l-3 3 3 3"/><path d="M9 5l3-3 3 3"/><path d="M15 19l-3 3-3-3"/><path d="M19 9l3 3-3 3"/><line x1="2" x2="22" y1="12" y2="12"/><line x1="12" x2="12" y1="2" y2="22"/></svg>
+            <span>Drag me</span>
+          </div>
+        </div>
+        <p class="note">Every slider and preset updates all glass surfaces across the entire site live.</p>
       </div>
       <div class="facts">
         <div class="fact glass"><b>99.8%</b><p>The share of a silica aerogel that can be air by volume.</p></div>
@@ -209,6 +227,11 @@
           <div class="fd-face"><svg viewBox="0 0 24 24" width="76" height="76" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M9 9v1M15 9v1M12 9v4h-1M9.5 16a4 4 0 0 0 5 0"/></svg></div>
           <div class="fd-tick"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7"/></svg></div></div>
         <div class="fd-read"><b id="fd-n">–</b><span id="fd-l">Looking for you…</span></div>
+        <div class="fd-controls" id="fd-controls" role="group" aria-label="Test Face Unlock scenarios">
+          <button type="button" class="fd-pill" data-sim="ok">Scan me</button>
+          <button type="button" class="fd-pill" data-sim="dark">3% dark room</button>
+          <button type="button" class="fd-pill" data-sim="deny">Other face</button>
+        </div>
       </div>
     </div>
     <div class="grid3">
@@ -338,11 +361,12 @@
 
 </main>
 <footer>HELIOS · You reached the end. <a href="#top">Back to the top</a></footer>
+<div class="sn-stack" id="site-toast" role="region" aria-label="Notifications" aria-live="polite"></div>
 
-<script src="js/config.js?v=24"></script>
-<script src="js/data.js?v=24"></script>
-<script src="js/app.js?v=24"></script>
-<script src="js/fx.js?v=24"></script>
-<script src="js/download.js?v=24"></script>
+<script src="js/config.js?v=27"></script>
+<script src="js/data.js?v=27"></script>
+<script src="js/app.js?v=27"></script>
+<script src="js/fx.js?v=27"></script>
+<script src="js/download.js?v=27"></script>
 </body>
 </html>
